@@ -1,0 +1,180 @@
+/*
+ * Hero Component Styles (Mobile-First)
+ * ------------------------------------
+ * Preserves 34px/40px/48px hero typography scale while adding dual CTAs
+ * and a 4-column operational metrics bar below the hero grid.
+ */
+
+.hero {
+  background-color: var(--color-pale);
+  padding-block: 36px 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+  margin-bottom: 12px;
+}
+
+.heading {
+  font-size: var(--text-hero-mobile);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  color: var(--color-navy);
+  margin-bottom: 16px;
+}
+
+.body {
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.55;
+  color: var(--color-ink);
+  max-width: 46ch;
+  margin-bottom: 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-nav);
+  font-weight: var(--font-weight-bold);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.ctaPrimary {
+  background-color: var(--color-teal);
+  color: var(--color-white);
+}
+
+.ctaPrimary:hover {
+  background-color: var(--color-teal-hover);
+}
+
+.ctaSecondary {
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  border: 1.5px solid var(--color-navy);
+}
+
+.ctaSecondary:hover {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.ctaPrimary:active,
+.ctaSecondary:active {
+  transform: translateY(1px);
+}
+
+.media {
+  width: 100%;
+}
+
+.illustration {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 26px rgba(20, 43, 60, 0.08);
+}
+
+/* Metrics strip */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  border: 1px solid rgba(20, 43, 60, 0.08);
+}
+
+.metricValue {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-teal);
+  line-height: 1.2;
+}
+
+.metricLabel {
+  font-size: 0.8125rem;
+  color: var(--color-ink);
+  line-height: 1.35;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: 44px 48px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 32px;
+  }
+
+  .heading {
+    font-size: var(--text-hero-tablet);
+    margin-bottom: 18px;
+  }
+
+  .actions {
+    width: auto;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 48px 54px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 48px;
+  }
+
+  .heading {
+    font-size: var(--text-hero-desktop);
+    line-height: 1.14;
+  }
+}

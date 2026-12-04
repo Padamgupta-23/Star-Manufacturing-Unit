@@ -1,0 +1,126 @@
+/*
+ * Footer Component Styles (Mobile-First)
+ * --------------------------------------
+ * 1 column on mobile -> 2 columns on tablet -> 4 columns on desktop
+ * with high-contrast muted links and a structured bottom copyright bar.
+ */
+
+.footer {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  padding-block: 40px 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.brandRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-size: var(--text-brand);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+}
+
+.tagline {
+  font-size: var(--text-footer-sub);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gold);
+}
+
+.summary {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-footer-muted);
+  max-width: 34ch;
+}
+
+.colHeading {
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-white);
+  margin-bottom: 12px;
+}
+
+.linkList,
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--color-footer-muted);
+}
+
+.link {
+  display: inline-block;
+  padding-block: 2px;
+  color: var(--color-footer-muted);
+  transition: color var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--color-gold);
+  text-decoration: underline;
+}
+
+.bottomBar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  font-size: 0.8125rem;
+  color: var(--color-footer-muted);
+}
+
+.topLink {
+  align-self: flex-start;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gold);
+}
+
+.topLink:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .bottomBar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+    gap: 36px;
+  }
+}

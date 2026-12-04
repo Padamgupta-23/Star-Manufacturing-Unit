@@ -1,0 +1,196 @@
+/*
+ * Capabilities Component Styles (Mobile-First)
+ * --------------------------------------------
+ * 1-column stack on mobile (< 768px) and 3 equal-height cards on tablet/desktop
+ * with 16px gaps, technical bullet highlights, and bottom-aligned detail buttons.
+ */
+
+.section {
+  padding-block: 48px 32px;
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+  margin-bottom: 6px;
+}
+
+.heading {
+  font-size: var(--text-section);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  color: var(--color-navy);
+  margin-bottom: 8px;
+}
+
+.subheading {
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  max-width: 60ch;
+}
+
+.viewAllLink {
+  align-self: flex-start;
+  font-size: var(--text-nav);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-teal);
+  padding-block: 4px;
+}
+
+.viewAllLink:hover {
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--card-gap);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-card-bg);
+  border: 1px solid rgba(20, 43, 60, 0.07);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(20, 43, 60, 0.08);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-teal);
+  background-color: var(--color-pale);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.cardTitle {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  color: var(--color-navy);
+  margin-bottom: 8px;
+}
+
+.cardDescription {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin-bottom: 14px;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(20, 43, 60, 0.08);
+}
+
+.highlightItem {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.highlightItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-teal);
+}
+
+.cardFooter {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 43, 60, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leadTime {
+  font-size: 0.8125rem;
+  color: var(--color-ink);
+}
+
+.cardButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  border: 1px solid rgba(20, 43, 60, 0.18);
+  color: var(--color-navy);
+  font-size: var(--text-nav);
+  font-weight: var(--font-weight-bold);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.cardButton:hover {
+  background-color: var(--color-teal);
+  border-color: var(--color-teal);
+  color: var(--color-white);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 56px 36px;
+  }
+
+  .headerRow {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .viewAllLink {
+    align-self: flex-end;
+    white-space: nowrap;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

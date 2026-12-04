@@ -1,0 +1,209 @@
+/*
+ * Header Component Styles (Mobile-First)
+ * --------------------------------------
+ * Sticky white navigation bar with active-page indicators and a direct
+ * Project Inquiry button on tablet and desktop viewports.
+ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-white);
+  border-bottom: 1px solid rgba(20, 43, 60, 0.08);
+  box-shadow: 0 2px 10px rgba(20, 43, 60, 0.04);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-navy);
+  font-size: var(--text-brand);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.brandName {
+  letter-spacing: -0.01em;
+}
+
+/* Mobile hamburger button */
+.menuButton {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.menuButton:hover {
+  background-color: var(--color-pale);
+}
+
+.hamburgerBar {
+  display: block;
+  width: 24px;
+  height: 3px;
+  border-radius: 1px;
+  background-color: var(--color-navy);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.menuButton[aria-expanded='true'] .hamburgerBar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menuButton[aria-expanded='true'] .hamburgerBar:nth-child(2) {
+  opacity: 0;
+}
+
+.menuButton[aria-expanded='true'] .hamburgerBar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile navigation drawer */
+.nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 12px 24px rgba(20, 43, 60, 0.1);
+  padding: 12px var(--gutter-mobile) 18px;
+}
+
+.navOpen {
+  display: block;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navLink {
+  display: block;
+  padding: 10px 12px;
+  font-size: var(--text-nav);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-navy);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.navLink:hover {
+  background-color: var(--color-pale);
+  color: var(--color-teal);
+}
+
+.navLinkActive {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-teal);
+  background-color: var(--color-pale);
+}
+
+.navCtaItem {
+  margin-top: 6px;
+}
+
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-teal);
+  color: var(--color-white);
+  font-size: var(--text-nav);
+  font-weight: var(--font-weight-bold);
+  transition: background-color var(--transition-fast);
+}
+
+.navCta:hover {
+  background-color: var(--color-teal-hover);
+}
+
+/* Tablet & Desktop horizontal bar */
+@media (min-width: 768px) {
+  .menuButton {
+    display: none;
+  }
+
+  .nav {
+    display: block;
+    position: static;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    background: transparent;
+  }
+
+  .navList {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .navLink {
+    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+  }
+
+  .navLink:hover {
+    background-color: transparent;
+    color: var(--color-teal);
+  }
+
+  .navLinkActive {
+    background-color: transparent;
+    border-bottom-color: var(--color-teal);
+  }
+
+  .navCtaItem {
+    margin-top: 0;
+  }
+
+  .navCta {
+    width: auto;
+    min-height: 38px;
+    padding: 8px 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navList {
+    gap: 36px;
+  }
+}

@@ -1,0 +1,16 @@
+/*
+ * App Shell Layout Styles
+ * -----------------------
+ * Uses a flex column with min-height: 100vh so the Footer stays anchored
+ * to the bottom on tall viewports without leaving empty white space below it.
+ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1 0 auto;
+}

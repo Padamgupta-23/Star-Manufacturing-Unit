@@ -1,0 +1,109 @@
+/*
+ * Contact Component Styles (Mobile-First)
+ * ---------------------------------------
+ * High-contrast dark navy (#142B3C) rounded banner with gold (#F3B64B)
+ * primary CTA and outlined secondary button.
+ */
+
+.section {
+  padding-block: 16px 40px;
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 28px 22px;
+}
+
+.copy {
+  max-width: 60ch;
+}
+
+.heading {
+  font-size: var(--text-cta-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  color: var(--color-white);
+  margin-bottom: 10px;
+}
+
+.body {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-footer-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-nav);
+  font-weight: var(--font-weight-bold);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.ctaPrimary {
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.ctaPrimary:hover {
+  background-color: var(--color-gold-hover);
+}
+
+.ctaSecondary {
+  background-color: transparent;
+  color: var(--color-white);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+.ctaSecondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.ctaPrimary:active,
+.ctaSecondary:active {
+  transform: translateY(1px);
+}
+
+@media (min-width: 768px) {
+  .banner {
+    padding: 32px 28px;
+  }
+
+  .heading {
+    font-size: 1.75rem;
+  }
+
+  .body {
+    font-size: var(--text-body);
+  }
+}
+
+@media (min-width: 1024px) {
+  .banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 36px;
+  }
+
+  .actions {
+    flex-shrink: 0;
+  }
+}

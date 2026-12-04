@@ -1,0 +1,136 @@
+/*
+ * Workflow Component Styles (Mobile-First)
+ * ----------------------------------------
+ * 4-step production workflow grid (1 col mobile -> 2 col tablet -> 4 col desktop)
+ * plus a clean industries-served tag list.
+ */
+
+.section {
+  padding-block: 28px 36px;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-size: var(--text-eyebrow);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+  margin-bottom: 6px;
+}
+
+.heading {
+  font-size: var(--text-section);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  color: var(--color-navy);
+}
+
+.startButton {
+  align-self: flex-start;
+  font-size: var(--text-nav);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-teal);
+}
+
+.startButton:hover {
+  text-decoration: underline;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--card-gap);
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.stepCard {
+  background-color: var(--color-white);
+  border: 1px solid rgba(20, 43, 60, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+
+.stepNumber {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  background-color: var(--color-navy);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.stepTitle {
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+  margin-bottom: 8px;
+}
+
+.stepSummary {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.sectorsBox {
+  background-color: var(--color-pale);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+
+.sectorsTitle {
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+  margin-bottom: 12px;
+}
+
+.sectorsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sectorTag {
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  border: 1px solid rgba(20, 43, 60, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-bold);
+}
+
+@media (min-width: 768px) {
+  .top {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .startButton {
+    align-self: flex-end;
+    white-space: nowrap;
+  }
+
+  .stepsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .stepsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
